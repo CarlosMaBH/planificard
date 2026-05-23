@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlanificaRD - Planificación Docente Automática</title>
+    <style>
+        :root {
+            --primary: #002f6c; /* Azul institucional, transmite confianza a los maestros */
+            --secondary: #e31837; /* Toque rojo sutil */
+            --bg: #f4f6f9;
+            --text: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #001f4d;
+        }
+
+        /* Espacio para la Publicidad de Google AdSense */
+        .ad-space {
+            background: #eee;
+            border: 1px dashed #bbb;
+            text-align: center;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 12px;
+            color: #666;
+            border-radius: 6px;
+        }
+
+        .resultado-plan {
+            margin-top: 30px;
+            padding: 20px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            background-color: #fafafa;
+            display: none; /* Se muestra al generar */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PlanificaRD 🇩🇴</h1>
+        <p>Generador Automático de Planificaciones alineado al Currículo del MINERD</p>
+    </header>
+
+    <div class="container">
+        <!-- Espacio publicitario estratégico que te generará ingresos por impresión -->
+        <div class="ad-space">Espacio Publicitario (Google AdSense)</div>
+
+        <div class="form-group">
+            <label for="nivel">Nivel Educativo:</label>
+            <select id="nivel" onchange="cargarGrados()">
+                <option value="">-- Selecciona Nivel --</option>
+                <option value="primario">Nivel Primario</option>
+                <option value="secundario">Nivel Secundario</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="grado">Grado:</label>
+            <select id="grado" disabled>
+                <option value="">-- Selecciona primero el nivel --</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="asignatura">Asignatura / Materia:</label>
+            <select id="asignatura">
+                <option value="">-- Selecciona Materia --</option>
+                <option value="lengua">Lengua Española</option>
+                <option value="matematicas">Matemáticas</option>
+                <option value="sociales">Ciencias Sociales</option>
+                <option value="naturales">Ciencias de la Naturaleza</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="generarPlanificacion()">Generar Esquema de Planificación</button>
+
+        <!-- Bloque de resultado interactivo -->
+        <div id="resultado" class="resultado-plan">
+            <h2 style="color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 5px;">Planificación Semanal Oficial</h2>
+            <div id="contenido-plan"></div>
+            <br>
+            <button class="btn" style="background-color: #28a745;" onclick="window.print()">Imprimir / Guardar en PDF</button>
+        </div>
+
+        <div class="ad-space">Espacio Publicitario Inferior (Google AdSense)</div>
+    </div>
+
+    <script>
+        // Lógica de interfaz rápida (Simulación local antes de conectar la Base de Datos)
+        function cargarGrados() {
+            const nivel = document.getElementById('nivel').value;
+            const gradoSelect = document.getElementById('grado');
+            gradoSelect.innerHTML = '';
+
+            if (nivel === '') {
+                gradoSelect.disabled = true;
+                gradoSelect.innerHTML = '<option value="">-- Selecciona primero el nivel --</option>';
+                return;
+            }
+
+            gradoSelect.disabled = false;
+            let opciones = '<option value="">-- Selecciona Grado --</option>';
+            
+            if (nivel === 'primario') {
+                opciones += '<option value="4">4to de Primaria</option><option value="5">5to de Primaria</option><option value="6">6to de Primaria</option>';
+            } else if (nivel === 'secundario') {
+                opciones += '<option value="1s">1ero de Secundaria</option><option value="2s">2do de Secundaria</option><option value="3s">3ero de Secundaria</option>';
+            }
+            
+            gradoSelect.innerHTML = opciones;
+        }
+
+        function generarPlanificacion() {
+            const nivel = document.getElementById('nivel').value;
+            const grado = document.getElementById('grado').value;
+            const asignatura = document.getElementById('asignatura').value;
+
+            if(!nivel || !grado || !asignatura) {
+                alert("Por favor, completa todos los campos selectores.");
+                return;
+            }
+
+            // Simulación de los datos dinámicos que vendrán de la base de datos de costo $0
+            let competenciaSimulada = "Comunica sus ideas de forma clara utilizando la estructura textual correspondiente de acuerdo a su nivel.";
+            let indicadorSimulado = "Identifica los elementos clave en textos oficiales y produce borradores coherentes.";
+
+            if(asignatura === 'matematicas') {
+                competenciaSimulada = "Resuelve problemas del contexto utilizando operaciones aritméticas básicas y razonamiento lógico.";
+                indicadorSimulado = "Utiliza herramientas matemáticas para dar respuesta a situaciones cotidianas estructuradas.";
+            }
+
+            const contenedor = document.getElementById('contenido-plan');
+            contenedor.innerHTML = `
+                <p><strong>Nivel:</strong> ${nivel.toUpperCase()} | <strong>Grado:</strong> ${grado} | <strong>Asignatura:</strong> ${asignatura.toUpperCase()}</p>
+                <p><strong>Competencia Específica (MINERD):</strong><br> ${competenciaSimulada}</p>
+                <p><strong>Indicador de Logro Seleccionado:</strong><br> ${indicadorSimulado}</p>
+                <p><strong>Estrategia de Evaluación Sugerida:</strong> Portafolio de evidencias y rúbrica analítica diaria.</p>
+            `;
+
+            document.getElementById('resultado').style.display = 'block';
+            document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
